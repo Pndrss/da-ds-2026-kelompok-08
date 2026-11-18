@@ -91,7 +91,7 @@ lerna-debug.log*
 coverage/
 .nyc_output/
 
-# Editor & OS
+# Editor 
 .DS_Store
 Thumbs.db
 .idea/
@@ -101,3 +101,4 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
+
