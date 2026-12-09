@@ -1,6 +1,4 @@
 # Laporan Mingguan - Kelompok 08 - Minggu ke-04
-Periode : 23/02 - 27/02/2026
-Status : Hijau
 
 ## 1. Target vs capaian
 | Target minggu ini | Status (selesai/sebagian/belum) | Bukti |
@@ -19,8 +17,7 @@ Status : Hijau
 | Tristan P. Pasaribu | Membuat prototipe antarmuka sebaran outlier dan matriks visual korelasi antar-indikator berbasis Chart.js | Commit 88b13cd, #19 | 13 jam |
 
 ## 3. Metrik minggu ini
-- Commit: 22 PR di-merge: 4 Issue ditutup: 5
-- Metrik model terbaru (bila ada): Korelasi Pearson kemiskinan terhadap pertumbuhan ekonomi teridentifikasi r = -0.738 (p < 0.05)
+- Metrik model terbaru: Korelasi Pearson kemiskinan terhadap pertumbuhan ekonomi teridentifikasi r = -0.738 (p < 0.05)
 
 ## 4. Progres jurnal
 | Bagian naskah | Penanggung jawab | % selesai |

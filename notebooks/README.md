@@ -1,24 +1,17 @@
 # Interactive Jupyter Notebooks - DASI-DALIS
 
-Kumpulan berkas *interactive Jupyter Notebooks* yang mendokumentasikan siklus analitik data secara bertahap dan terintegrasi dengan teori perkuliahan Data Analytics & Data Science:
+Seluruh alur ETL, Data Cleaning, Transform, Processing, Analisis Statistik, & Machine Learning telah dipadatkan ke dalam **5 berkas notebook berurutan (`01` s.d. `05`)**:
 
-| Notebook | Topik Perkuliahan | Deskripsi | Input Utama | Output Kunci |
+| Notebook | Topik Perkuliahan | Isi Kode & Alur Lengkap | Input Utama | Output Kunci |
 |---|---|---|---|---|
-| [`01_data_extraction_and_etl.ipynb`](./01_data_extraction_and_etl.ipynb) | **Week 2**: Data Collection | Ekstraksi 7 indikator makroekonomi BPS, WebAPI harvesting (34 domain), scraping publikasi PDF resmi, dan penyusunan struktur schema mentah. | BPS WebAPI & Publikasi BPS | `data_bps_sumut.csv` |
-| [`02_data_processing_and_eda.ipynb`](./02_data_processing_and_eda.ipynb) | **Week 3, 4**: Preprocessing & Outlier Audit | Audit missing values, deteksi duplikasi kunci, analisis distribusi leptokurtik (heavy-tailed), serta deteksi outlier spasial IQR & Z-Score. | `data_bps_sumut.csv` | Profil Kualitas & Rekomendasi Pembersihan |
-| [`03_ipynb_cleaning_and_EDA.ipynb`](./03_ipynb_cleaning_and_EDA.ipynb) | **Week 5, 11**: Data Cleaning, Time-Series & Storytelling | Pembersihan deterministik, rekonstruksi panel wide (33 wilayah × 5 tahun), validasi silang pertumbuhan PDRB ADHK, backtest peramalan Naive vs MA-3, skor risiko perlambatan (0–3), dan 5 visualisasi EDA komparatif. | `data_bps_sumut.csv` | `dataset_ekonomi_sumut_final.csv` (198 baris) & Gambar 2.1–2.5 |
-| [`04_statistical_analytics_and_pca.ipynb`](./04_statistical_analytics_and_pca.ipynb) | **Week 6**: Multivariate Correlation & PCA | Matriks korelasi Pearson $7 \times 7$, uji signifikansi Student's $t$-test ($p < 0.05$), serta reduksi dimensi Principal Component Analysis (PCA Scree plot & Biplot 2D; 84.4% variansi). | `dataset_ekonomi_sumut_final.csv` | Matriks Korelasi, Heatmap & Biplot PCA |
-| [`05_ml_clustering_and_forecasting.ipynb`](./05_ml_clustering_and_forecasting.ipynb) | **Week 6, 12**: ML Modeling & Risk Classification | Klasterisasi K-Means ($K=3$) dievaluasi dengan Silhouette Score, lintasan regresi linier OLS, serta klasifikasi risiko terarah (Random Forest vs Logistic Regression vs Decision Tree; target Recall $\ge 70\%$). | `dataset_ekonomi_sumut_final.csv` | Model Klaster, Proyeksi OLS & Model Prediksi Risiko |
+| [`01_data_extraction_and_etl.ipynb`](./01_data_extraction_and_etl.ipynb) | **Week 2**: Data Collection | Kode normalisasi konservatif ETL (`bps_transform`: `clean`, `norm`, `classify`, `parse_bps_number`) serta audit cakupan `34` wilayah & `8` indikator mentah. | BPS WebAPI / `data/raw/data_bps_sumut_2016_2025_long.csv` | Verifikasi schema mentah (`25.117 x 15`) |
+| [`02_ipynb_cleaning_and_EDA.ipynb`](./02_ipynb_cleaning_and_EDA.ipynb) | **Week 4, 5**: Complete Data Cleaning & Outlier Audit | Kode cleaning lengkap (`W4S01` & `W5S01`): sanitasi teks, validasi geografi `1:1`, koreksi satuan & skala (`Tahun->Persen`, `Juta->Miliar`), pemetaan `17` sektor, pemisahan seri IPM & PDRB/kapita, nol struktural Sektor `E`, deduplikasi prioritas sumber, pemisahan 3 CSV, rekonsiliasi sektor, & flagging outlier **Tukey IQR + MAD**. | `data/raw/data_bps_sumut_2016_2025_long.csv` | `data/cleaned/provinsi_sumut.csv`, `kabupaten_kota.csv`, `sektor_lapangan_usaha.csv` |
+| [`03_data_processing.ipynb`](./03_data_processing.ipynb) | **Week 4, 5, 11**: Data Transform, Processing & Forecast-as-Columns | Kode lengkap transform & processing: integrasi `34` wilayah (`2016-2025`), imputasi rasio (`0` null), pivot `17` sektor & agregat `Primer/Sekunder/Tersier`, `log1p`, `Z-Score`, `Min-Max`, diskritisasi, backtest `OLS` vs `WMA-3` vs `Rata-rata 3`, `K-Means`, & klasifikasi risiko ML dengan **prediksi sebagai KOLOM**. | `data/cleaned/*.csv` | **1 CSV Final**: `data/processed/dataset_ekonomi_sumut_final.csv` (`340 x 129`) |
+| [`04_statistical_analytics_and_pca.ipynb`](./04_statistical_analytics_and_pca.ipynb) | **Week 6**: Statistical Analytics & PCA | Matriks korelasi Pearson, uji signifikansi Student's $t$-test ($p$-value), heatmap korelasi, serta Principal Component Analysis (Scree plot & Biplot 2D). | `data/processed/dataset_ekonomi_sumut_final.csv` | Matriks Korelasi, Heatmap & Biplot PCA |
+| [`05_ml_clustering_and_forecasting.ipynb`](./05_ml_clustering_and_forecasting.ipynb) | **Week 6, 12**: ML Clustering, OLS & Supervised Classification | Klasterisasi K-Means ($K=3$) + Silhouette Score, lintasan regresi OLS, komparasi 4 algoritma klasifikasi risiko (Random Forest, HistGB, Logistic Regression, Soft Voting Ensemble), serta Feature Importance. | `data/processed/dataset_ekonomi_sumut_final.csv` | Model Klaster, Proyeksi & Evaluasi ML |
 
 ---
 
 ## Urutan Eksekusi
-1. Pastikan file `data_bps_sumut.csv` tersedia di folder ini atau di `../data/raw/`.
-2. Jalankan notebook secara berurutan mulai dari `01` hingga `05`.
-3. Notebook `03_ipynb_cleaning_and_EDA.ipynb` akan menghasilkan file final `dataset_ekonomi_sumut_final.csv` yang digunakan sebagai sumber data tunggal oleh modul `04`, `05`, FastAPI (`app/ml`), Go Gateway (`app/backend`), dan React (`app/frontend`).
-
-## Menjalankan Notebook
-```bash
-jupyter notebook
-```
-Buka salah satu berkas `.ipynb` melalui antarmuka Jupyter.
+1. Jalankan notebook berurutan mulai dari `01` hingga `05` di folder `notebooks/`.
+2. Notebook `02` menghasilkan 3 CSV bersih di `data/cleaned/`, dan notebook `03` menggabungkannya menjadi **1 CSV final** `data/processed/dataset_ekonomi_sumut_final.csv` untuk langsung dipakai di notebook `04`, `05`, maupun `app/ml`.

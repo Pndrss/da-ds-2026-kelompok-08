@@ -7,7 +7,7 @@ import itertools
 import math
 import re
 
-START_YEAR = 2016
+START_YEAR = 2021
 END_YEAR = 2026
 # Classification remains broad so excluded measures in mixed tables are recognized.
 INDICATORS = [
