@@ -118,22 +118,22 @@ Dokumentasi lengkap REST API **DASI-DALIS**. Seluruh endpoint dapat diakses mela
 ```json
 {
   "tahun_prediksi": 2026,
-  "model": "rata_rata_3 (Rata-rata 3 tahun terakhir)",
+  "model": "wma3 (Walk-Forward MAE 1.518 pp)",
   "statistik": {
-    "rata_rata": 4.62,
-    "median": 4.55,
-    "minimum": 2.95,
-    "maksimum": 6.12
+    "rata_rata": 4.36,
+    "median": 4.59,
+    "minimum": 3.03,
+    "maksimum": 5.26
   },
   "data": [
     {
-      "kode_wilayah": 1271,
-      "nama_wilayah": "Medan",
-      "prediksi_pertumbuhan": 5.12,
-      "pertumbuhan_acuan_2025": 5.05,
-      "skor_risiko": 28.4,
+      "kode_wilayah": 1216,
+      "nama_wilayah": "Pakpak Bharat",
+      "prediksi_pertumbuhan": 5.26,
+      "pertumbuhan_acuan_2025": 5.47,
+      "skor_risiko": 11.8,
       "kategori_risiko": "Rendah",
-      "selisih": 0.07
+      "selisih": -0.21
     }
   ]
 }
