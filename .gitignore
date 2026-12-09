@@ -101,7 +101,3 @@ Thumbs.db
 *.njsproj
 *.sln
 *.sw?
-
-# Local reference documents & backup archives
-reference/
-*.zip
