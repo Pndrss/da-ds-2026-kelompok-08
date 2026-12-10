@@ -1,0 +1,308 @@
+{
+  "kmeans": {
+    "silhouette_score": 0.4557,
+    "inertia": 70.42,
+    "n_clusters": 3
+  },
+  "regression": {
+    "provincial_slope": -0.104,
+    "r2_score": 0.0353,
+    "mse": 2.4361,
+    "proyeksi_2026_ols": 3.53,
+    "proyeksi_2026_wma3": 4.37
+  },
+  "pca": {
+    "total_explained_variance": 0.9104
+  },
+  "supervised_classification": {
+    "split_strategy": "Time-Based Split (Train 2017-2023 / Test 2024-2025)",
+    "train_ratio": 0.8,
+    "test_ratio": 0.2,
+    "total_samples": 330,
+    "train_samples": 264,
+    "test_samples": 66,
+    "models_comparison": [
+      {
+        "algorithm": "Random Forest (Regularized)",
+        "train_accuracy": 0.8447,
+        "accuracy": 0.7879,
+        "train_test_gap": 0.0568,
+        "cv_score": 0.7818,
+        "macro_f1": 0.7779,
+        "recall_berisiko_melambat": 0.7308,
+        "target_accuracy_achieved": false,
+        "target_f1_achieved": true,
+        "target_recall_achieved": true,
+        "confusion_matrix": {
+          "labels": [
+            "Berisiko Melambat",
+            "Tumbuh Resilien"
+          ],
+          "matrix": [
+            [
+              19,
+              7
+            ],
+            [
+              7,
+              33
+            ]
+          ]
+        },
+        "per_class_metrics": {
+          "Berisiko Melambat": {
+            "precision": 0.731,
+            "recall": 0.731,
+            "f1_score": 0.731,
+            "support": 26
+          },
+          "Tumbuh Resilien": {
+            "precision": 0.825,
+            "recall": 0.825,
+            "f1_score": 0.825,
+            "support": 40
+          }
+        }
+      },
+      {
+        "algorithm": "HistGradientBoosting (Regularized)",
+        "train_accuracy": 0.8523,
+        "accuracy": 0.7576,
+        "train_test_gap": 0.0947,
+        "cv_score": 0.7606,
+        "macro_f1": 0.7462,
+        "recall_berisiko_melambat": 0.6923,
+        "target_accuracy_achieved": false,
+        "target_f1_achieved": true,
+        "target_recall_achieved": false,
+        "confusion_matrix": {
+          "labels": [
+            "Berisiko Melambat",
+            "Tumbuh Resilien"
+          ],
+          "matrix": [
+            [
+              18,
+              8
+            ],
+            [
+              8,
+              32
+            ]
+          ]
+        },
+        "per_class_metrics": {
+          "Berisiko Melambat": {
+            "precision": 0.692,
+            "recall": 0.692,
+            "f1_score": 0.692,
+            "support": 26
+          },
+          "Tumbuh Resilien": {
+            "precision": 0.8,
+            "recall": 0.8,
+            "f1_score": 0.8,
+            "support": 40
+          }
+        }
+      },
+      {
+        "algorithm": "Logistic Regression (Baseline)",
+        "train_accuracy": 0.7841,
+        "accuracy": 0.5909,
+        "train_test_gap": 0.1932,
+        "cv_score": 0.7606,
+        "macro_f1": 0.5792,
+        "recall_berisiko_melambat": 0.9615,
+        "target_accuracy_achieved": false,
+        "target_f1_achieved": false,
+        "target_recall_achieved": true,
+        "confusion_matrix": {
+          "labels": [
+            "Berisiko Melambat",
+            "Tumbuh Resilien"
+          ],
+          "matrix": [
+            [
+              25,
+              1
+            ],
+            [
+              26,
+              14
+            ]
+          ]
+        },
+        "per_class_metrics": {
+          "Berisiko Melambat": {
+            "precision": 0.49,
+            "recall": 0.962,
+            "f1_score": 0.649,
+            "support": 26
+          },
+          "Tumbuh Resilien": {
+            "precision": 0.933,
+            "recall": 0.35,
+            "f1_score": 0.509,
+            "support": 40
+          }
+        }
+      },
+      {
+        "algorithm": "Soft Voting Ensemble (RF+HGB+LR)",
+        "train_accuracy": 0.822,
+        "accuracy": 0.697,
+        "train_test_gap": 0.125,
+        "cv_score": 0.7727,
+        "macro_f1": 0.697,
+        "recall_berisiko_melambat": 0.8846,
+        "target_accuracy_achieved": false,
+        "target_f1_achieved": false,
+        "target_recall_achieved": true,
+        "confusion_matrix": {
+          "labels": [
+            "Berisiko Melambat",
+            "Tumbuh Resilien"
+          ],
+          "matrix": [
+            [
+              23,
+              3
+            ],
+            [
+              17,
+              23
+            ]
+          ]
+        },
+        "per_class_metrics": {
+          "Berisiko Melambat": {
+            "precision": 0.575,
+            "recall": 0.885,
+            "f1_score": 0.697,
+            "support": 26
+          },
+          "Tumbuh Resilien": {
+            "precision": 0.885,
+            "recall": 0.575,
+            "f1_score": 0.697,
+            "support": 40
+          }
+        }
+      }
+    ],
+    "log_loss_gd_optimization": {
+      "algorithm": "Gradient Descent + Armijo Backtracking (Log-Loss NLL)",
+      "train_accuracy": 0.7538,
+      "test_accuracy": 0.7727,
+      "train_test_gap": -0.0189,
+      "macro_f1": 0.7662,
+      "recall_berisiko_melambat": 0.7692,
+      "iterations": 140,
+      "converged": true,
+      "total_backtracks": 0,
+      "final_log_loss": 0.517857,
+      "final_grad_norm": 1e-05,
+      "loss_history": [
+        0.693147,
+        0.530954,
+        0.524081,
+        0.521011,
+        0.519491,
+        0.518715,
+        0.518311,
+        0.518099,
+        0.517986,
+        0.517926,
+        0.517894,
+        0.517877,
+        0.517868,
+        0.517863,
+        0.51786,
+        0.517859,
+        0.517858,
+        0.517858,
+        0.517857,
+        0.517857,
+        0.517857,
+        0.517857,
+        0.517857,
+        0.517857,
+        0.517857,
+        0.517857,
+        0.517857,
+        0.517857
+      ]
+    },
+    "best_model": {
+      "name": "Random Forest (Regularized)",
+      "reason": "Generalisasi sehat tanpa overfitting: Train 84.5% vs Test 78.8% (gap +5.7 pp), Recall risiko 73.1%, Macro-F1 0.778.",
+      "feature_importance": [
+        {
+          "feature": "pertumbuhan_lag1",
+          "importance": 0.2592
+        },
+        {
+          "feature": "pertumbuhan_tersier_lag1",
+          "importance": 0.2173
+        },
+        {
+          "feature": "pertumbuhan_primer_lag1",
+          "importance": 0.1687
+        },
+        {
+          "feature": "rel_lpe",
+          "importance": 0.0781
+        },
+        {
+          "feature": "ipm_lf",
+          "importance": 0.0655
+        },
+        {
+          "feature": "kemiskinan",
+          "importance": 0.0428
+        },
+        {
+          "feature": "rel_pov",
+          "importance": 0.0331
+        },
+        {
+          "feature": "ipm_kemiskinan_ratio",
+          "importance": 0.0269
+        },
+        {
+          "feature": "tpt",
+          "importance": 0.0237
+        },
+        {
+          "feature": "rel_ipm",
+          "importance": 0.0228
+        },
+        {
+          "feature": "pdrb_perkapita_log",
+          "importance": 0.0209
+        },
+        {
+          "feature": "tpak",
+          "importance": 0.0146
+        },
+        {
+          "feature": "share_primer_persen",
+          "importance": 0.0102
+        },
+        {
+          "feature": "pdrb_log",
+          "importance": 0.0088
+        },
+        {
+          "feature": "share_tersier_persen",
+          "importance": 0.0074
+        },
+        {
+          "feature": "high_poverty_zone",
+          "importance": 0.0
+        }
+      ]
+    }
+  }
+}
