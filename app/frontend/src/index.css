@@ -1,0 +1,162 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root,
+[data-theme="light"] {
+  --bg-primary: #f6f4ef;
+  --bg-secondary: #ece8df;
+  --bg-card: #ffffff;
+  --bg-card-solid: #ffffff;
+  --bg-card-hover: #fbfaf7;
+  --bg-sidebar: #ffffff;
+  --bg-input: #ffffff;
+  --border: #e3ddd1;
+  --border-light: #cfc7b7;
+  --border-accent: rgba(37, 99, 235, 0.35);
+
+  --text-primary: #18181b;
+  --text-secondary: #43434d;
+  --text-muted: #71717a;
+
+  /* Restrained Warm Editorial Bento Palette (Soft Muted Tones) */
+  --accent-blue: #34547a;
+  --accent-blue-light: #476c96;
+  --accent-steel: #3f6d8a;
+  --accent-green: #2c6e58;
+  --accent-green-light: #3b826a;
+  --accent-amber: #9c6b27;
+  --accent-yellow: #b07d32;
+  --accent-red: #a44242;
+  --accent-orange: #b55d38;
+  --accent-slate: #3f3f46;
+
+  --gradient-primary: #34547a;
+  --gradient-blue: #34547a;
+  --gradient-green: #2c6e58;
+  --gradient-red: #a44242;
+  --gradient-amber: #9c6b27;
+
+  --shadow-sm: 0 2px 0 #e6e0d4;
+  --shadow-md: 0 3px 0 #e4ded1, 0 8px 20px rgba(24, 24, 27, 0.04);
+  --shadow-lg: 0 6px 0 #ddd6c7, 0 14px 28px rgba(24, 24, 27, 0.07);
+  --shadow-glow-blue: 0 4px 12px rgba(52, 84, 122, 0.14);
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+
+  --sidebar-width: 248px;
+
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] {
+  /* Cozy Ink Studio Dark */
+  --bg-primary: #131417;
+  --bg-secondary: #1c1e24;
+  --bg-card: #191b20;
+  --bg-card-solid: #191b20;
+  --bg-card-hover: #22252c;
+  --bg-sidebar: #16181d;
+  --bg-input: #16181d;
+  --border: #2c303a;
+  --border-light: #3b404d;
+  --border-accent: rgba(96, 165, 250, 0.42);
+
+  --text-primary: #f4f4f5;
+  --text-secondary: #c4c4cc;
+  --text-muted: #8b8d98;
+
+  --accent-blue: #6a8eb8;
+  --accent-blue-light: #88a9cf;
+  --accent-steel: #6ca3bd;
+  --accent-green: #5ba388;
+  --accent-green-light: #6cb89c;
+  --accent-amber: #c79850;
+  --accent-yellow: #d9ab62;
+  --accent-red: #cc6e6e;
+  --accent-orange: #cf845d;
+  --accent-slate: #a1a1aa;
+
+  --gradient-primary: #4c7099;
+  --gradient-blue: #4c7099;
+  --gradient-green: #43856d;
+  --gradient-red: #b05656;
+  --gradient-amber: #ad7e39;
+
+  --shadow-sm: 0 2px 0 #0c0d10;
+  --shadow-md: 0 3px 0 #0c0d10, 0 10px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 6px 0 #090a0c, 0 16px 32px rgba(0, 0, 0, 0.45);
+  --shadow-glow-blue: 0 4px 14px rgba(76, 112, 153, 0.2);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+}
+
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  outline: none;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+code, kbd, samp, pre, .mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+table, .stat-value, .kpi-cell-value {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 114, 128, 0.28);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(107, 114, 128, 0.48);
+}
