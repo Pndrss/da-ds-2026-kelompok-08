@@ -66,7 +66,7 @@ class WorkflowTest(unittest.TestCase):
             "Sumatera Utara 70,00 12,00 8,00 10.000 72,00"
         )
         pages = [Mock(), Mock()]
-        pages[0].extract_text.return_value = text.replace("2021", "2020")
+        pages[0].extract_text.return_value = text.replace("2021", "2015")
         pages[1].extract_text.return_value = text
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "ipm_2024.pdf"
