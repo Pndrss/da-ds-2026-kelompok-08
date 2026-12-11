@@ -1,0 +1,105 @@
+services:
+  # --- 1. POSTGRESQL DATABASE ---
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-dasi_dalis}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-dasi_dalis}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - dasi-network
+
+  # --- 2. MACHINE LEARNING & ANALYTICS SERVICE (Python FastAPI) ---
+  ml:
+    build:
+      context: ./app/ml
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${ML_PORT:-8000}:8000"
+    environment:
+      - PORT=8000
+      - HOST=0.0.0.0
+      - DATA_PATH=/app/data
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - ./data:/app/data:ro
+      - ml_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8000/health')\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - dasi-network
+
+  # --- 3. BACKEND API GATEWAY & PROXY (Go 1.22+) ---
+  backend:
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml:
+        condition: service_healthy
+    environment:
+      - PORT=8080
+      - ML_SERVICE_URL=http://ml:8000
+      - UPLOAD_DIR=/app/uploads
+      - ALLOWED_ORIGINS=*
+      - ENV=production
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_NAME=dasi_dalis
+      - DB_SSLMODE=disable
+    volumes:
+      - backend_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://localhost:8080/health || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    networks:
+      - dasi-network
+
+  # --- 4. FRONTEND UI & SPA REVERSE PROXY (React + Nginx) ---
+  frontend:
+    build:
+      context: ./app/frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - dasi-network
+
+networks:
+  dasi-network:
+    driver: bridge
+
+volumes:
+  backend_uploads:
+  ml_uploads:
+  postgres_data:
